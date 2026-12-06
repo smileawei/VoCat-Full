@@ -50,7 +50,7 @@ func (s *Server) registerTools() {
 	}
 	mcp.AddTool(s.sdk, &mcp.Tool{
 		Name:        "sms_send",
-		Description: "Send an SMS over the cellular AT path. Barred destinations are rejected and the global hourly send limit applies. Messages sent here are not yet written to the web conversation history.",
+		Description: "Send an SMS over the cellular AT path. The deployment’s cellular destination policy and global hourly send limit apply. Messages sent here are not yet written to the web conversation history.",
 	}, s.smsSend)
 	if s.options.SwitchESIM != nil {
 		mcp.AddTool(s.sdk, &mcp.Tool{
@@ -300,7 +300,7 @@ func (s *Server) smsSend(ctx context.Context, _ *mcp.CallToolRequest, input smsS
 	if input.DeviceID == "" || input.Phone == "" || input.Message == "" {
 		return nil, smsSendOutput{}, errors.New("device_id, phone and message are required")
 	}
-	if blocked, reason := device.BlockedSMSDestination(input.Phone); blocked {
+	if blocked, reason := device.BlockedSMSDestination(input.Phone); blocked && !device.LocalCellularSMSEnabled() {
 		return nil, smsSendOutput{}, errors.New(reason)
 	}
 	// Validate before consuming a send slot: a malformed agent message must

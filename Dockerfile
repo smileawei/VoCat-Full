@@ -18,6 +18,7 @@ WORKDIR /src
 
 ARG VERSION=0.1.0-dev
 ARG BUILD_TIME=""
+ARG CELLULAR_SMS_DEPLOYMENT=""
 ARG TARGETOS
 ARG TARGETARCH
 
@@ -30,7 +31,7 @@ COPY --from=web-builder /web/dist ./web/dist
 
 RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build \
     -trimpath \
-    -ldflags "-s -w -X vocat/internal/buildinfo.Version=${VERSION} -X vocat/internal/buildinfo.BuildTime=${BUILD_TIME}" \
+    -ldflags "-s -w -X vocat/internal/device.cellularSMSDeployment=${CELLULAR_SMS_DEPLOYMENT} -X vocat/internal/buildinfo.Version=${VERSION} -X vocat/internal/buildinfo.BuildTime=${BUILD_TIME}" \
     -o /out/vocat \
     ./cmd/vocat
 

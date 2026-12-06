@@ -204,18 +204,25 @@ func TestUnknownDeviceFailsClosed(t *testing.T) {
 	}
 }
 
+func TestSMSSendChinaDestination(t *testing.T) {
+	server, _ := newTestServer(t, &fakeDevices{entries: []device.Device{onlineEntry()}}, nil)
+	_, result, err := server.smsSend(context.Background(), nil, smsSendInput{
+		DeviceID: configuredID,
+		Phone:    "+8613800138000",
+		Message:  "test",
+	})
+	if device.LocalCellularSMSEnabled() {
+		if err != nil || !result.AllPartsAccepted {
+			t.Fatalf("authorized cellular send = %+v, error = %v", result, err)
+		}
+	} else if err == nil || !strings.Contains(err.Error(), "+86") {
+		t.Fatalf("barred destination error = %v", err)
+	}
+}
+
 func TestSMSSendGuardrails(t *testing.T) {
 	ctx := context.Background()
 	server, database := newTestServer(t, &fakeDevices{entries: []device.Device{onlineEntry()}}, nil)
-
-	// Barred destination is rejected before any modem interaction.
-	if _, _, err := server.smsSend(ctx, nil, smsSendInput{
-		DeviceID: configuredID,
-		Phone:    "+8613800138000",
-		Message:  "blocked",
-	}); err == nil || !strings.Contains(err.Error(), "+86") {
-		t.Fatalf("barred destination error = %v", err)
-	}
 
 	// Message validation runs before quota: a malformed recipient must not
 	// consume the single allowed send slot.
