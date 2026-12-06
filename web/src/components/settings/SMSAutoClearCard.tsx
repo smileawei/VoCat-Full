@@ -31,7 +31,7 @@ export function SMSAutoClearCard({
         <Switch checked={enabled} disabled={loading || saving} loading={saving} onChange={onToggle} />
       </div>
       <p className="relative z-10 text-xs leading-5 text-gray-500 dark:text-gray-400">
-        {t("模组 ME 存储通常只有二十多格。关闭后 VoCat 仍会同步到数据库，但不再删除模组原件，存满后可能收不到新短信。")}
+        {t("模组 ME 存储通常只有二十多格。关闭后 vocat-full 仍会同步到数据库，但不再删除模组原件，存满后可能收不到新短信。")}
       </p>
     </div>
   );

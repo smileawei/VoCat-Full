@@ -89,9 +89,8 @@ export default function LoginPage() {
               <BrandLogo className="h-14 w-14" />
             </div>
             <h2 className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-3xl font-bold text-transparent dark:from-white dark:to-gray-400">
-              vocat
+              vocat-full
             </h2>
-            <p className="mt-3 text-sm tracking-wide text-gray-500 dark:text-gray-400">{t("高通模块专业测试工具")}</p>
           </div>
           {ssoNotice ? (
             <div role={ssoNotice.error ? "alert" : "status"} className={`relative z-10 mb-5 rounded-lg border px-3 py-3 text-sm leading-relaxed ${ssoNotice.error ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200" : "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-sky-200"}`}>
@@ -154,7 +153,7 @@ export default function LoginPage() {
           ) : null}
         </div>
         <div className="mt-6 text-center">
-          <p className="text-xs text-gray-500">vocat © 2026</p>
+          <p className="text-xs text-gray-500">vocat-full © 2026</p>
         </div>
       </div>
     </div>

@@ -13,10 +13,10 @@ export const EN_DICT: Record<string, string> = {
   "身份提供方": "Identity provider",
   "填写 Pocket ID 的实例地址": "Enter the Pocket ID instance URL",
   "输入 Client ID": "Enter Client ID",
-  "填写身份服务中为 VoCat 创建的客户端 ID": "Enter the client ID created for VoCat in your identity service",
+  "填写身份服务中为 vocat-full 创建的客户端 ID": "Enter the client ID created for vocat-full in your identity service",
   "登录按钮名称": "Sign-in button label",
   "使用当前访问入口完成登录；请在身份服务登记域名和内网地址各自的回调 URL。": "Sign-in uses the current browser entry. Register the callback URL for each domain and local address with your identity service.",
-  "VoCat 公开地址": "VoCat public origin",
+  "vocat-full 公开地址": "vocat-full public origin",
   "填写客户端密钥；仅保存在服务器，不会回显。": "Enter the client secret. It stays on the server and is never returned.",
   "已保存密钥；留空表示保持不变。": "A secret is saved. Leave blank to keep it.",
   "输入新密钥": "Enter a new secret",
@@ -25,7 +25,7 @@ export const EN_DICT: Record<string, string> = {
   "UserInfo 地址": "UserInfo URL",
   "用户 ID 字段": "User ID field",
   "回调地址": "Callback URL",
-  "请填写有效的 VoCat 公开地址以生成回调地址。": "Enter a valid VoCat public origin to generate the callback URL.",
+  "请填写有效的 vocat-full 公开地址以生成回调地址。": "Enter a valid vocat-full public origin to generate the callback URL.",
   "访问地址有未保存的修改，保存后生效。": "The access address has unsaved changes. Save to apply them.",
   "仅旧版身份服务不支持 PKCE 时才关闭。": "Disable only for a legacy identity service that does not support PKCE.",
   "Scopes（空格分隔）": "Scopes (space separated)",
@@ -155,7 +155,7 @@ export const EN_DICT: Record<string, string> = {
   "已绑定 QQ 机器人": "QQ Bot bound",
   "未绑定": "Not bound",
   "QQ 机器人绑定二维码": "QQ Bot binding QR code",
-  "用手机 QQ 扫描二维码，按提示选择或创建机器人并确认。VoCat 会自动保存机器人凭据，并把扫码的 QQ 账号设为接收方。": "Scan the QR code with QQ on your phone, then pick or create a bot and confirm. VoCat saves the bot credentials and makes the scanning QQ account the recipient.",
+  "用手机 QQ 扫描二维码，按提示选择或创建机器人并确认。vocat-full 会自动保存机器人凭据，并把扫码的 QQ 账号设为接收方。": "Scan the QR code with QQ on your phone, then pick or create a bot and confirm. vocat-full saves the bot credentials and makes the scanning QQ account the recipient.",
   "等待扫码": "Waiting for scan",
   "在 QQ 中私聊机器人，发送上面的绑定码。": "Send this code to the bot in a QQ direct message.",
   "正在连接 QQ 开放平台…": "Connecting to the QQ Open Platform…",
@@ -171,7 +171,7 @@ export const EN_DICT: Record<string, string> = {
   "重新生成": "Generate again",
   "填写机器人凭据": "Enter the bot credentials",
   "绑定接收方": "Bind the recipient",
-  "点击获取绑定码，然后在 QQ 中私聊机器人发送该绑定码，VoCat 会把发送者设为接收方。": "Get a bind code, then send it to the bot in a QQ direct message. VoCat makes the sender the recipient.",
+  "点击获取绑定码，然后在 QQ 中私聊机器人发送该绑定码，vocat-full 会把发送者设为接收方。": "Get a bind code, then send it to the bot in a QQ direct message. vocat-full makes the sender the recipient.",
   "获取绑定码": "Get bind code",
   "扫码未返回接收方，请在 QQ 中私聊刚才选择的机器人，发送下方绑定码。完成后会一起保存机器人凭据。": "The scan didn't return a recipient. In QQ, send the code below to the bot you just selected. The bot credentials are saved once that's done.",
   "正在同步 QQ 机器人的绑定结果，请稍后再保存": "Syncing the QQ Bot binding. Save again in a moment.",
@@ -252,7 +252,7 @@ export const EN_DICT: Record<string, string> = {
 
   // External extensions.
   "插件": "Plugins",
-  "通过 URL 或本地插件包扩展 VoCat 功能": "Extend VoCat with a URL or a local plugin package",
+  "通过 URL 或本地插件包扩展 vocat-full 功能": "Extend vocat-full with a URL or a local plugin package",
   "插件列表加载失败": "Failed to load plugins",
   "请输入插件包 URL": "Enter a plugin package URL",
   "插件页面以当前管理员权限运行，插件后端还可以运行外部代码。仅安装你完全信任的插件。":
@@ -468,8 +468,6 @@ export const EN_DICT: Record<string, string> = {
   "请输入用户名和密码": "Please enter your username and password",
   欢迎回来: "Welcome back",
   "登录失败，请检查凭证": "Sign-in failed. Check your credentials.",
-  "高通模块专业测试工具": "Qualcomm Module Professional Test Tool",
-  "高通模块测试工具": "Qualcomm Module Test Tool",
   用户名: "Username",
   密码: "Password",
   登录: "Sign In",
@@ -965,7 +963,7 @@ export const EN_DICT: Record<string, string> = {
   "WiFi-Calling · 全部就绪": "WiFi Calling · All Ready",
   "[空响应]": "[Empty response]",
   "eUICC 安装 profile 时空间不足，请删除未使用的 profile 后重试。": "Insufficient space on the eUICC for this profile; delete unused profiles and retry.",
-  "vocat 最终用户许可与免责声明": "vocat End User License Agreement & Disclaimer",
+  "vocat-full 最终用户许可与免责声明": "vocat-full End User License Agreement & Disclaimer",
   "⚠️ 删除 Profile": "⚠️ Delete Profile",
   "下载失败": "Download failed",
   "下载新 Profile": "Download New Profile",
@@ -1486,8 +1484,8 @@ export const EN_DICT: Record<string, string> = {
   "强制启用整个 IMS": "Force-enable all IMS",
   "强制关闭整个 IMS": "Force-disable all IMS",
   "读取蜂窝 IMS 模组配置失败": "Failed to read the modem IMS configuration",
-  "将清除 VoCat 的 IMS 强制覆盖，改由当前 MBN / 运营商配置决定是否启用 IMS。":
-    "Clear the VoCat IMS override and let the active MBN / carrier configuration decide whether IMS is enabled.",
+  "将清除 vocat-full 的 IMS 强制覆盖，改由当前 MBN / 运营商配置决定是否启用 IMS。":
+    "Clear the vocat-full IMS override and let the active MBN / carrier configuration decide whether IMS is enabled.",
   "这会强制启用模组的整个蜂窝 IMS，而不只是 IMS 短信；VoLTE 等语音功能也会受到影响。":
     "This force-enables all cellular IMS services, not only IMS SMS; voice services such as VoLTE are also affected.",
   "这会强制关闭整个蜂窝 IMS，可能导致 VoLTE、IMS 短信及 IMS 语音不可用。":
@@ -1510,7 +1508,7 @@ export const EN_DICT: Record<string, string> = {
   "自动清理模组短信存储": "Auto-clear modem SMS storage",
   "成功解码并归档后清理模组副本，异常短信保留":
     "Clear modem copies after decoding and archiving; keep messages with decoding issues",
-  "模组 ME 存储通常只有二十多格。关闭后 VoCat 仍会同步到数据库，但不再删除模组原件，存满后可能收不到新短信。":
+  "模组 ME 存储通常只有二十多格。关闭后 vocat-full 仍会同步到数据库，但不再删除模组原件，存满后可能收不到新短信。":
     "Modem ME storage is often only about twenty slots. Turning this off still syncs into the database but leaves the modem copies, so a full mailbox can block new SMS.",
   "短信存储设置加载失败": "Failed to load SMS storage settings",
   "短信存储设置保存失败": "Failed to save SMS storage settings",

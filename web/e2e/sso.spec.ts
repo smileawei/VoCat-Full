@@ -63,7 +63,7 @@ test.beforeEach(async ({ context, request }) => {
 test("password login preserves the full target and rejects unsafe logged-in redirects", async ({ page }) => {
   await passwordLogin(page, "/settings?tab=security#sso");
   await settings(page);
-  await expect(card(page).getByLabel("VoCat public origin", { exact: true })).toHaveValue(APP);
+  await expect(card(page).getByLabel("vocat-full public origin", { exact: true })).toHaveValue(APP);
   await expect(card(page).getByRole("switch", { name: "Enable SSO sign-in", exact: true })).toBeDisabled();
   for (const redirect of ["https://evil.example/", "//evil.example/", "/%252f%252fevil.example/", "/login?redirect=/settings", "/%6cogin?redirect=/settings", "/api/%61uth/sso/start", "/api/auth/sso/start"]) {
     await page.goto(`/login?${new URLSearchParams({ redirect })}`);
@@ -83,9 +83,9 @@ test("callback URL is available before creating the OIDC client and follows unsa
   await expect(card(page).getByLabel("Client ID", { exact: true })).toHaveValue("");
   await expect(card(page).getByPlaceholder("Enter a new secret", { exact: true })).toHaveValue("");
   await expect(card(page).getByText("Enter the Pocket ID instance URL", { exact: true })).toBeVisible();
-  await expect(card(page).getByText("Enter the client ID created for VoCat in your identity service", { exact: true })).toBeVisible();
+  await expect(card(page).getByText("Enter the client ID created for vocat-full in your identity service", { exact: true })).toBeVisible();
 
-  const origin = card(page).getByLabel("VoCat public origin", { exact: true });
+  const origin = card(page).getByLabel("vocat-full public origin", { exact: true });
   await origin.fill("https://vocat.nas.test:8443");
   await expect(card(page).getByText("https://vocat.nas.test:8443/api/auth/sso/callback", { exact: true })).toBeVisible();
   await expect(copy).toBeEnabled();
@@ -287,8 +287,8 @@ test("expanded settings preserve saved origins and expose protocol choices only 
 
   // Existing callbacks and protocol choices survive a form simplification,
   // including a canonical origin different from the current browser origin.
-  await expect(card(page).getByLabel("VoCat public origin", { exact: true })).toHaveValue(canonicalOrigin);
-  await expect(card(page).getByLabel("VoCat public origin", { exact: true })).toBeVisible();
+  await expect(card(page).getByLabel("vocat-full public origin", { exact: true })).toHaveValue(canonicalOrigin);
+  await expect(card(page).getByLabel("vocat-full public origin", { exact: true })).toBeVisible();
   await expect(card(page).getByLabel("Sign-in button label", { exact: true })).toBeVisible();
   await expect(card(page).locator("details")).toHaveCount(0);
   await expect(card(page).getByLabel("Identity service connection", { exact: true })).toHaveCount(0);
@@ -436,7 +436,7 @@ test("one saved HTTPS provider serves local HTTP and HTTPS browser logins automa
 test("a saved HTTPS SSO draft does not change an existing HTTP password client", async ({ page, browser }) => {
   await passwordLogin(page);
   await settings(page);
-  await card(page).getByLabel("VoCat public origin", { exact: true }).fill("https://vocat.test:17477");
+  await card(page).getByLabel("vocat-full public origin", { exact: true }).fill("https://vocat.test:17477");
   await card(page).getByLabel("Pocket ID Issuer", { exact: true }).fill(IDP);
   await card(page).getByLabel("Client ID", { exact: true }).fill("vocat-browser-test");
   await card(page).getByPlaceholder("Enter a new secret", { exact: true }).fill(SECRET);

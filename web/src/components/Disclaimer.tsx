@@ -33,7 +33,7 @@ function ZhItems() {
   return (
     <>
       <Item index={1}>
-        本软件（vocat）为 source-available（源码可见）软件，依据 Vocat Research & Evaluation License 分发，
+        本软件（vocat-full）为 source-available（源码可见）软件，依据 Vocat Research & Evaluation License 分发，
         <strong className="text-indigo-600 dark:text-indigo-400">并非 OSI 认证的开源许可</strong>
         。仅授权用于研究、教育、开发及高通蜂窝模组硬件功能验证；获取源码并不自动授予商用、再发布不受限修改版本或移除防滥用控制的权利。
       </Item>
@@ -71,7 +71,7 @@ function EnItems() {
   return (
     <>
       <Item index={1}>
-        This software (vocat) is source-available software distributed under the Vocat Research &amp; Evaluation License
+        This software (vocat-full) is source-available software distributed under the Vocat Research &amp; Evaluation License
         and{" "}
         <strong className="text-indigo-600 dark:text-indigo-400">
           is not an OSI-approved open-source license
@@ -151,7 +151,7 @@ export function Disclaimer({
             <WarningGlyph />
           </div>
           <h2 className="disclaimer-title mb-5 text-center text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            {zh ? t("vocat 最终用户许可与免责声明") : "vocat End User License Agreement & Disclaimer"}
+            {zh ? t("vocat-full 最终用户许可与免责声明") : "vocat-full End User License Agreement & Disclaimer"}
           </h2>
           <div className="disclaimer-body space-y-4 text-[14px] font-medium leading-relaxed text-gray-600 dark:text-gray-300">
             {zh ? <ZhItems /> : <EnItems />}

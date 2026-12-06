@@ -706,7 +706,7 @@ export function QQBotTab({
                   </div>
                   {qrImage ? <img src={qrImage} alt={t("QQ 机器人绑定二维码")} className="h-44 w-44 rounded bg-white p-1" /> : null}
                   <div className="text-xs leading-5 text-gray-600 dark:text-gray-300">
-                    {t("用手机 QQ 扫描二维码，按提示选择或创建机器人并确认。VoCat 会自动保存机器人凭据，并把扫码的 QQ 账号设为接收方。")}
+                    {t("用手机 QQ 扫描二维码，按提示选择或创建机器人并确认。vocat-full 会自动保存机器人凭据，并把扫码的 QQ 账号设为接收方。")}
                   </div>
                   {bindError}
                 </>
@@ -764,7 +764,7 @@ export function QQBotTab({
                 <>
                   {hasCredentials ? (
                     <div className="text-xs leading-5 text-gray-600 dark:text-gray-300">
-                      {t("点击获取绑定码，然后在 QQ 中私聊机器人发送该绑定码，VoCat 会把发送者设为接收方。")}
+                      {t("点击获取绑定码，然后在 QQ 中私聊机器人发送该绑定码，vocat-full 会把发送者设为接收方。")}
                     </div>
                   ) : null}
                   {endedIn("code")}

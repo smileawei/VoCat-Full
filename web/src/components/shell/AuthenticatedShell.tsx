@@ -189,10 +189,7 @@ export function AuthenticatedShell({
           <div className={cx("flex h-14 items-center px-4", collapsed && "justify-center px-0")}>
             <BrandLogo className="sidebar-brand-logo" />
             {!collapsed && (
-              <div className="ml-3">
-                <div className="sidebar-brand-title">vocat</div>
-                <div className="text-[10px] font-medium leading-tight tracking-wide text-gray-400 dark:text-gray-500">{t("高通模块测试工具")}</div>
-              </div>
+              <div className="sidebar-brand-title ml-3">vocat-full</div>
             )}
           </div>
           {menuList(collapsed)}
@@ -204,10 +201,7 @@ export function AuthenticatedShell({
         <div className="sidebar-shell relative h-full bg-white/95 backdrop-blur-md dark:bg-[#141418]/95">
           <div className="flex h-16 items-center px-4">
             <BrandLogo className="sidebar-brand-logo" />
-            <div className="ml-3">
-              <div className="sidebar-brand-title">vocat</div>
-              <div className="text-[10px] font-medium leading-tight tracking-wide text-gray-400 dark:text-gray-500">{t("高通模块测试工具")}</div>
-            </div>
+            <div className="sidebar-brand-title ml-3">vocat-full</div>
           </div>
           {menuList(false)}
           <div className="absolute bottom-4 w-full px-3">{userCard()}</div>
